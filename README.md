@@ -26,8 +26,9 @@ menu:
   (`7d 91.7% left`); the tooltip and panel list every group and window.
 - Hover for the model, exact token counts, context percentage, and the full
   usage-limit breakdown.
-- Click the badge to open the Usage Meter panel in the auxiliary pane; click
-  it again to close the pane. When opening, it focuses the Usage Meter tab.
+- Click the badge to open the side panel and focus the Usage Meter tab. If the
+  tab was closed, the badge reopens it from the side panel's **Extensions**
+  list. Click the badge again while the tab is visible to close the pane.
 - Hidden on non-chat screens and in very narrow windows.
 
 > **Note:** Antigravity's official plugin API does not expose a chat-header
@@ -54,15 +55,21 @@ The panel also shows:
 
 ## How to open
 
-The quickest way is to click the header badge (click it again to close the
-pane).
+The quickest way is to click the header badge. It opens the side panel, focuses
+the Usage Meter tab, and reopens the tab from the panel's **Extensions** list if
+you closed it. Click the badge again while the Usage Meter tab is visible to
+close the pane.
+
+You can also:
 
 1. **From chat:** Say "Open the Usage Meter panel" or run `/usage-meter`,
    then click the link:
    [Usage Meter](sidecar://usage-meter/usage-meter/)
 2. **From the Extensions menu:** Antigravity top-right **⋮** → **Extensions** →
    **Usage Meter**.
-3. The panel opens in the auxiliary side pane. The header badge stays visible
+3. **From the side panel:** open a new side-panel tab and choose
+   **Extensions** → **Usage Meter**.
+4. The panel opens as a tab in the side panel. The header badge stays visible
    even when the panel is closed.
 
 ## Installation
@@ -116,6 +123,8 @@ To install on a new machine:
   insert a small badge into the header's button group. Because the badge is part
   of the app's flex layout, it moves with the aux panel instead of lagging. If
   the page re-renders, it is re-inserted automatically.
+- On click, the badge toggles the side panel and focuses the Usage Meter tab. If
+  the tab was closed, it opens it from the side panel's Extensions list.
 - No data leaves the machine.
 
 ## Notes and limitations

@@ -28,11 +28,13 @@ The plugin also injects a compact badge into the chat header, immediately left
 of the ⋮ menu. It follows the active `/c/<conversationId>` URL and refreshes
 every 4 seconds. It shows the context percentage and the active model group's
 weekly remaining percentage (`7d 91.7% left`); the tooltip and panel have the full
-breakdown. Clicking the badge toggles the auxiliary pane: it opens the pane and
-focuses the Usage Meter tab, and clicking it again closes the pane.
-If the user asks where the percentage is, mention both the header badge and the
-panel. The badge is an unofficial CDP injection; if it is missing after an
-Antigravity update, the panel is the reliable fallback.
+breakdown. Clicking the badge opens the side panel and focuses the Usage Meter
+tab. If the tab was closed, it reopens it from the side panel's **Extensions**
+list. Clicking the badge again while the Usage Meter tab is visible closes the
+pane. If the user asks where the percentage is, mention both the header badge and
+the panel. The badge is an unofficial CDP injection; if it is missing after an
+Antigravity update, the panel is the reliable fallback and can be opened from
+the side panel's **Extensions** list.
 
 ## What it shows
 

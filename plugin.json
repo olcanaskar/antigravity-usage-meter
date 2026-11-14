@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "usage-meter",
   "displayName": "Usage Meter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shows live context-window token usage and weekly usage limits for the active Antigravity conversation in the chat header and side panel.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

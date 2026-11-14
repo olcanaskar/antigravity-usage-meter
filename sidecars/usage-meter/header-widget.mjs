@@ -21,7 +21,7 @@ import path from 'node:path';
 const POLL_INTERVAL_MS = 4000;
 const COMMAND_TIMEOUT_MS = 3500;
 const WIDGET_ID = 'agcm-header';
-const WIDGET_VERSION = '10';
+const WIDGET_VERSION = '12';
 const RING_CIRCUMFERENCE = 94.25;
 
 const DEVTOOLS_FILE_CANDIDATES = [
@@ -265,25 +265,132 @@ function widgetScript(data) {
     const hoverBackground = () =>
       isDarkMode() ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.06)';
 
+    const findAuxToggle = () =>
+      document.querySelector('button[data-testid="toggle-aux-sidebar"]') ||
+      document.querySelector('button[aria-label="Toggle Side Panel"]') ||
+      document.querySelector('button[aria-label="Toggle Auxiliary Pane"]');
+
+    const auxPaneWidth = () => {
+      let width = 0;
+      for (const node of [
+        document.querySelector('.agy-layout-vars'),
+        document.querySelector('.agy-shell'),
+      ]) {
+        if (!node) continue;
+        const value =
+          parseFloat(getComputedStyle(node).getPropertyValue('--aux-pane-width')) || 0;
+        width = Math.max(width, value);
+      }
+      return width;
+    };
+
+    const isAuxPaneOpen = () => {
+      const toggle = findAuxToggle();
+      const expanded = toggle && toggle.getAttribute('aria-expanded');
+      if (expanded === 'true') return true;
+      if (expanded === 'false') return false;
+      return auxPaneWidth() > 0;
+    };
+
+    const isUsagePanelVisible = () =>
+      [...document.querySelectorAll('iframe')].some((frame) => {
+        const rect = frame.getBoundingClientRect();
+        return (
+          rect.width > 0 &&
+          rect.height > 0 &&
+          /usage-meter/i.test(String(frame.src || ''))
+        );
+      });
+
+    const inViewport = (el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < window.innerWidth;
+    };
+
+    const isUsageTab = (el) => {
+      if (!inViewport(el)) return false;
+      if (el.getAttribute('title') === 'Usage Meter') return true;
+      return (el.textContent || '').trim() === 'Usage Meter';
+    };
+
+    const waitFor = (predicate, timeoutMs) =>
+      new Promise((resolve) => {
+        const started = Date.now();
+        const check = () => {
+          let result = null;
+          try {
+            result = predicate();
+          } catch {
+            result = null;
+          }
+          if (result) {
+            resolve(result);
+            return;
+          }
+          if (Date.now() - started >= timeoutMs) {
+            resolve(null);
+            return;
+          }
+          setTimeout(check, 80);
+        };
+        check();
+      });
+
+    const findUsageTab = () =>
+      [...document.querySelectorAll('button')].find(isUsageTab) || null;
+
+    const openUsageFromExtensions = async () => {
+      let card = document.querySelector('[data-testid="new-tab-card-extensions"]');
+      if (!card) {
+        const newTab = document.querySelector('[data-testid="side-panel-new-tab-button"]');
+        if (newTab) {
+          newTab.click();
+          card = await waitFor(
+            () => document.querySelector('[data-testid="new-tab-card-extensions"]'),
+            1200
+          );
+        }
+      }
+      if (!card) return false;
+
+      card.click();
+      const item = await waitFor(() => {
+        const matches = [
+          ...document.querySelectorAll(
+            'span, [role="menuitem"], [class*="overlay-item"]'
+          ),
+        ].filter((el) => (el.textContent || '').trim() === 'Usage Meter' && inViewport(el));
+        return matches[matches.length - 1] || null;
+      }, 1000);
+      if (!item) return false;
+
+      const target =
+        item.closest('[class*="overlay-item"], [role="menuitem"], button, a') || item;
+      target.click();
+      return true;
+    };
+
+    const focusUsagePanel = async () => {
+      const tab = await waitFor(findUsageTab, 700);
+      if (tab) {
+        tab.click();
+        return;
+      }
+      await openUsageFromExtensions();
+    };
+
     const toggleAuxPane = () => {
-      const shell = document.querySelector('.agy-shell');
-      const auxWidth = shell
-        ? parseFloat(getComputedStyle(shell).getPropertyValue('--aux-pane-width')) || 0
-        : 0;
-      const toggle = document.querySelector('button[aria-label="Toggle Auxiliary Pane"]');
+      const toggle = findAuxToggle();
       if (!toggle) return;
 
-      if (auxWidth > 0) {
+      if (isAuxPaneOpen() && isUsagePanelVisible()) {
         toggle.click();
         return;
       }
 
-      toggle.click();
-      setTimeout(() => {
-        const tabs = [...document.querySelectorAll('button[title="Usage Meter"]')];
-        const tab = tabs.find((el) => el.getBoundingClientRect().width > 0) || tabs[0];
-        if (tab) tab.click();
-      }, 600);
+      if (!isAuxPaneOpen()) toggle.click();
+
+      waitFor(isAuxPaneOpen, 1200).then(focusUsagePanel).catch(() => {});
     };
 
     host.addEventListener('mouseenter', () => {

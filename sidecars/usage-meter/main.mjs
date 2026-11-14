@@ -577,7 +577,7 @@ app.api(
   () => ({
     ok: true,
     service: 'usage-meter',
-    version: '1.0.0',
+    version: '1.1.0',
     lsAddress: `${parseAddress().host}:${parseAddress().port}`,
     cachedConversations: entryCache.size,
   }),
