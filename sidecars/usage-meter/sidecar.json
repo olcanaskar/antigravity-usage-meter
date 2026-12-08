@@ -2,19 +2,19 @@
   "command": "node",
   "args": ["main.mjs"],
   "restart_policy": "always",
-  "display_name": "Usage Meter",
-  "description": "Shows live context-window token usage and weekly usage limits for the active conversation.",
-  "env": {
-    "USAGE_METER_HEADER": "1"
-  },
+  "display_name": "Antigravity Usage",
+  "description": "T3 Code-style total token usage, model breakdown, official API cost estimate, and quota limits panel.",
   "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
   "ui_config": {
-    "display_name": "Usage Meter",
+    "display_name": "Antigravity Usage",
     "views": [
       {
         "path": "/",
         "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
-        "title": "Usage Meter"
+        "title": "Antigravity Usage"
       }
     ]
   }

@@ -1,24 +1,13 @@
 {
-  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "usage-meter",
-  "displayName": "Usage Meter",
-  "version": "1.1.0",
-  "description": "Shows live context-window token usage and weekly usage limits for the active Antigravity conversation in the chat header and side panel.",
+  "displayName": "Antigravity Usage",
+  "version": "2.0.0",
+  "description": "T3 Code-style total token usage, model breakdown, official API cost estimate, and quota limits dashboard for Antigravity.",
   "logo": "assets/logo.svg",
-  "suggestedPrompts": [
-    "Open the Usage Meter panel",
-    "How full is the context in this conversation?",
-    "How much weekly usage do I have left?"
-  ],
-  "author": {
-    "name": "Olcan Askar"
-  },
   "repository": "https://github.com/olcanaskar/antigravity-usage-meter",
-  "license": "MIT",
-  "keywords": [
-    "context",
-    "tokens",
-    "usage",
-    "monitor"
+  "suggestedPrompts": [
+    "Open the Antigravity Usage dashboard",
+    "How many total tokens have I used across all conversations?",
+    "Check my current Antigravity quota limits"
   ]
 }

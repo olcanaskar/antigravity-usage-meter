@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-usage-meter",
+  "version": "2.0.0",
+  "description": "T3 Code-style Antigravity plugin & local dashboard for total token usage, model breakdown, official API cost estimates, and quota limits.",
+  "type": "module",
+  "scripts": {
+    "start": "node sidecars/usage-meter/server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

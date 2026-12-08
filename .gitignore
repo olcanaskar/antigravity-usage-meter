@@ -1,7 +1,5 @@
 node_modules/
-*.log
+data/
+sidecars/usage-meter/data/
 .env
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+*.log
