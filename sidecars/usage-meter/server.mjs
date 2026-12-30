@@ -186,6 +186,18 @@ function parseDurationSeconds(v) {
   return m ? Number(m[1]) : null;
 }
 
+function normalizeModelName(rawName) {
+  const name = String(rawName || '').trim().replace(/\s+/g, ' ');
+  if (!name) return 'Unknown Model';
+  // Merge legacy "Gemini 4 <Element>" names into "Gemini <Element>" (e.g. "Gemini 4 Neon" -> "Gemini Neon")
+  const geminiElementMatch = name.match(/^gemini(?:\s+4(?:\.\d+)?)?\s+(neon|carbon|hydrogen|helium|argon)(.*)$/i);
+  if (geminiElementMatch) {
+    const element = geminiElementMatch[1][0].toUpperCase() + geminiElementMatch[1].slice(1).toLowerCase();
+    return `Gemini ${element}${geminiElementMatch[2]}`;
+  }
+  return name;
+}
+
 function extractGenerations(rawEntries, createdMs, modifiedMs) {
   const list = Array.isArray(rawEntries) ? rawEntries : [];
   const valid = [];
@@ -204,7 +216,7 @@ function extractGenerations(rawEntries, createdMs, modifiedMs) {
 
     if (totalTokens === 0 && !cm.modelDisplayName && !cm.responseModel) continue;
 
-    const modelDisplayName = cm.modelDisplayName || cm.responseModel || u.model || 'Unknown Model';
+    const modelDisplayName = normalizeModelName(cm.modelDisplayName || cm.responseModel || u.model || 'Unknown Model');
     const responseModel = cm.responseModel || u.model || '';
     const apiProvider = u.apiProvider || '';
     const ttftSec = parseDurationSeconds(cm.timeToFirstToken);
@@ -552,7 +564,7 @@ function aggregateUsage({ range = '30d', includeSubagents = true }) {
         }
       }
 
-      const mKey = g.model || 'Unknown Model';
+      const mKey = normalizeModelName(g.model);
       let m = modelMap.get(mKey);
       if (!m) {
         m = {
