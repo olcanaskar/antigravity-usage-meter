@@ -2,6 +2,8 @@
 
 A **T3 Code-inspired** Antigravity UI plugin and local web dashboard for monitoring **total token usage**, **cache efficiency**, **model breakdown**, **official API-equivalent cost**, and **live quota limits** across all your Antigravity conversations.
 
+![Antigravity Usage — Tokens View](assets/screenshot-tokens.png)
+
 ## Features
 
 - **Side Panel + Localhost:** Automatically starts with Antigravity (`restart_policy: "always"`), renders natively inside the Antigravity side panel, and also serves `http://localhost:3847`.
@@ -15,6 +17,14 @@ A **T3 Code-inspired** Antigravity UI plugin and local web dashboard for monitor
 - **Model Breakdown:** Per-model request count, input/cached/output/thinking tokens, cache hit rate, average TTFT, share bar, and estimated cost.
 - **Conversation History & Detail Drawer:** Searchable and sortable list of all conversations with a slide-over per-request breakdown drawer and CSV export.
 - **Zero Dependencies:** Pure Node.js (`>= 18`), HTML, CSS, and SVG — no build step or `npm install` required.
+
+## More Views
+
+### Estimated API Cost (`C`)
+![Antigravity Usage — Cost View](assets/screenshot-cost.png)
+
+### Live Quota Limits (`L`)
+![Antigravity Usage — Limits View](assets/screenshot-limits.png)
 
 ## Install as an Antigravity Plugin
 
